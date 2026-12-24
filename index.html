@@ -32,6 +32,12 @@ button{font:700 1.2rem Nunito,sans-serif;color:#fff;background:#c1121f;border:0;
 .cartel h2{padding:4px;font-size:2.3rem}
 @keyframes flota{to{transform:translateY(-12px) rotate(8deg)}}
 figure{border:2px solid var(--c)}
+.navidad{max-width:500px;margin:40px auto 90px;padding:28px 10px;border:6px double #ffd700;border-radius:28px;background:linear-gradient(135deg,#c1121f,#0b6e3b);animation:brilla 1.2s infinite alternate}
+.navidad span{font-size:2.8rem}
+.navidad h2{font-size:3rem;line-height:1.15;color:#ffd700;text-shadow:3px 3px 0 #000}
+.navidad b{display:block;font-size:5rem;animation:late 1s infinite}
+@keyframes brilla{from{box-shadow:0 0 12px #ffd700}to{box-shadow:0 0 55px #ffd700}}
+@keyframes late{30%{transform:scale(1.25)}}
 </style></head><body>
 <audio id="musica" src="cancion.mp3" loop preload="auto"></audio>
 <div id="portada"><button id="entrar">♥ Toca para entrar</button></div>
@@ -109,6 +115,8 @@ const fin=document.createElement('div');fin.style.height='2px';
 const mas=new IntersectionObserver(e=>{
 if(!e[0].isIntersecting||k*16>=f.length)return;
 bloque(f.slice(k*16,k*16+16),k);k++;album.append(fin);
+if(k*16>=f.length){const d=document.createElement('div');d.className='navidad';
+d.innerHTML='<span>🎄🎅🎁</span><h2>Feliz Navidad<br>mi Churonsita</h2><b>❤️</b><span>⛄✨🔔</span>';album.append(d)}
 mas.unobserve(fin);mas.observe(fin)},{rootMargin:'300px'});
 album.append(fin);mas.observe(fin);
 }catch(e){aviso.textContent='Aún no se pueden cargar las fotos. Vuelve a intentar en un rato.'}}
