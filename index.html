@@ -44,22 +44,27 @@ const temas=[
 ['🧭 Mi aventura de alta mar','#b8860b',['⚓','✨']],
 ['🌸 Nuestro drama favorito','#ff7eb6',['🌸','💗']],
 ['🪔 Amor a todo color','#ff8c00',['🌼','🪔']],
-['⚡ Mi equipo favorito','#2456d6',['⚡','⭐']]];
+['⚡ Mi equipo favorito','#2456d6',['⚡','⭐']],
+['🌙 Amor eterno','#8b0a2a',['🦇','🥀']]];
 const api='https://api.github.com/repos/StaNh-code/Nosotros/contents/';
 let tema=0;
 const frases=[
-['Me colgaría de cualquier altura por verte sonreír','Mi sentido del cariño siempre me avisa cuando te extraño','Sin máscara y sin trucos: te quiero a ti','En cualquier universo te volvería a elegir','La ciudad brilla menos que tus ojos','Ninguna red me sostiene como tus abrazos','Salvar el día es fácil si al final estás tú','Tu risa es mi superpoder'],
-['Ningún tesoro vale lo que un beso tuyo','Contigo hasta la tormenta parece baile','Soy un poco raro, y tú me quieres así','Navegaría sin mapa si vas conmigo','Eres el puerto al que siempre quiero volver','Mi locura favorita lleva tu nombre','Dibujaste color donde todo era gris','Que el viento nos lleve, pero juntos'],
-['Bajo cualquier lluvia, mi paraguas es para ti','Ni todas las flores juntas te ganan','Este es mi capítulo favorito: tú','Que nuestra historia tenga mil temporadas','Me gustas desde la primera escena','Tu mano encaja justo en la mía','No quiero final, quiero continuará','Eres mi protagonista'],
+['No importa cuántas veces caigas, siempre habrá alguien por quien levantarte.','A veces amar significa proteger a alguien incluso desde la distancia.','Hay personas que cambian tu mundo con tan solo aparecer.','Aunque el destino nos separe, siempre habrá algo que nos una.','Ser un héroe es difícil, pero olvidarte sería imposible.'],
+['Hay personas imperfectas que hacen que el mundo sea más hermoso.','El amor puede existir incluso cuando dos personas no pueden estar juntas.','La libertad no tiene sentido si no tienes a alguien con quien compartirla.','Hay amores que son aventuras que nunca terminan.','A veces una persona desconocida puede convertirse en alguien inolvidable.','Las personas que amamos nunca desaparecen completamente de nuestros recuerdos.','Los corazones más especiales son aquellos que nunca dejan de soñar.','La verdadera riqueza está en las personas que nos quieren.'],
+['El amor verdadero no depende del dinero ni de la posición social.','A veces, quien más te molesta es quien más miedo tiene de perderte.','No importa cuántas personas estén a tu alrededor, solamente una puede hacerte sentir especial.','Amar también significa aprender a cambiar por alguien.','El orgullo puede esconder sentimientos que el corazón no sabe expresar.'],
 ['Mi corazón suena como tambor cuando llegas','Bailaría contigo aunque no sepa los pasos','El destino escribió tu nombre junto al mío','Contigo cada día parece festival','Te miro y empieza la música','Eres la luz que enciende mis noches','Cruzaría océanos por tomar tu mano','Mi alma te reconoció antes que mis ojos'],
-['Eres mi fuerza cuando ya no puedo','Juntos no hay batalla que me asuste','Mi misión favorita es hacerte feliz','No necesito poderes si te tengo cerca','Siempre voy a cubrirte la espalda','El mundo puede esperar, tú primero','Mi héroe tiene tu sonrisa','Al final de cada aventura, quiero llegar a ti']];
+['Amar a alguien también significa encontrarlo incluso cuando el mundo parece perdido.','Algunas personas se convierten en nuestro hogar, sin importar dónde estemos.','No necesitas salvar el universo para ser el héroe de alguien.','El verdadero amor permanece incluso cuando todo cambia.','A veces, el mayor sacrificio es dejar ir a quien más amas.'],
+['Hay amores que parecen desafiar incluso a la eternidad.','Te buscaría en mil vidas si el destino me permitiera encontrarte.','Algunos corazones nunca dejan de esperar.','El tiempo puede destruir muchas cosas, pero los recuerdos del amor permanecen.','Si la eternidad tuviera un significado, sería volver a encontrarte.'],
+];
+let total=0;
 
 const escenas=[
 ['🕷️','🕸️','🏙️','Entre tantos edificios, mi red te encontró a ti'],
 ['🌕','⛵','🏴‍☠️','Mi brújula siempre apunta hacia ti'],
 ['☂️','🌸','💐','Ninguna flor se compara contigo'],
 ['🪔','💃','🐘','Contigo la vida tiene música y color'],
-['⚡','🦸','⭐','Mi mejor equipo somos tú y yo']];
+['⚡','🦸','⭐','Mi mejor equipo somos tú y yo'],
+['🦇','🏰','🥀','']];
 const azar=n=>Math.random()*n;
 const play=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}));
 const ver=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.classList.add('ver')}));
@@ -77,16 +82,16 @@ grande.onclick=e=>{if(e.target.tagName==='VIDEO')return;
 grande.replaceChildren();grande.style.display='none';
 if(sonaba){musica.play();sonaba=false}};
 function bloque(lista,k){
-const [titulo,color]=temas[k%5],s=document.createElement('section');
-s.dataset.t=k%5;s.style.setProperty('--c',color);
-const [a,b,c]=escenas[k%5],fr=frases[k%5],n2=Math.floor(k/5)*2,frase=fr[n2]||'';
+const [titulo,color]=temas[k%6],s=document.createElement('section');
+s.dataset.t=k%6;s.style.setProperty('--c',color);
+const [a,b,c]=escenas[k%6],fr=frases[k%6],veces=Math.ceil((total-k%6)/6),por=Math.ceil(fr.length/veces),mias=fr.slice(Math.floor(k/6)*por,Math.floor(k/6)*por+por),frase=mias.shift()||'';
 s.innerHTML='<div class="cartel"><span>'+a+'</span><b>'+b+'</b><span>'+c+'</span><h2>'+titulo+'</h2><p>'+frase+'</p></div><div class="muro"></div>';
 lista.forEach((n,i)=>{
 const g=document.createElement('figure'),m=medio(n),w=24+azar(9),h=20+azar(8);
 g.style.cssText=`left:${Math.max(0,Math.min(100-w,(i%4)*25-3+azar(6)))}%;top:${Math.max(0,Math.min(100-h,Math.floor(i/4)*25-2+azar(5)))}%;width:${w}%;height:${h}%;--r:${azar(16)-8}deg;transition-delay:${i*60}ms`;
 g.append(m);g.onclick=()=>abrir(n);s.lastChild.append(g);ver.observe(g);
 if(m.tagName==='VIDEO')play.observe(m)});
-if(fr[n2+1]){const h=document.createElement('h2');h.textContent='💌 '+fr[n2+1];s.append(h)}
+mias.forEach(t=>{const h=document.createElement('h2');h.textContent='💌 '+t;s.append(h)});
 album.append(s);zona.observe(s)}
 async function cargar(){
 fetch(api).then(r=>r.json()).then(l=>{
@@ -99,7 +104,7 @@ const f=(await r.json()).map(x=>x.name).filter(n=>/\.(jpe?g|png|webp|gif|mp4|web
 if(!f.length)throw 0;
 for(let i=f.length-1;i>0;i--){const j=Math.floor(azar(i+1));[f[i],f[j]]=[f[j],f[i]]}
 aviso.remove();
-let k=0;
+let k=0;total=Math.ceil(f.length/16);
 const fin=document.createElement('div');fin.style.height='2px';
 const mas=new IntersectionObserver(e=>{
 if(!e[0].isIntersecting||k*16>=f.length)return;
