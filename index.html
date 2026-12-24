@@ -26,47 +26,60 @@ figure:nth-child(even){box-shadow:0 0 28px #ff2d7588;transform:translateY(60px) 
 figure.ver{opacity:1;transform:rotate(-2deg)}
 figure.ver:nth-child(even){transform:rotate(2deg)}
 img,video{display:block;width:100%;height:auto;min-height:200px}
+header,main,.latido{margin:0}
+header{min-height:0;height:12vh;padding:8px}
+h1{font-size:2rem}
+#album{position:relative;height:86vh;height:86dvh;max-width:520px;margin:auto;padding:0}
+figure,figure:nth-child(even){position:absolute;margin:0;padding:5px;opacity:0;transform:scale(.3) rotate(-20deg);box-shadow:0 0 22px #00d4ff99}
+figure.ver,figure.ver:nth-child(even){opacity:1;transform:rotate(var(--r))}
+#album img,#album video{width:100%;height:100%;min-height:0;object-fit:cover}
+#grande{position:fixed;inset:0;z-index:4;background:#000e;display:none;place-items:center;padding:12px}
+#grande img,#grande video{width:auto;height:auto;min-height:0;max-width:94vw;max-height:90vh}
 </style></head><body>
 <audio id="musica" src="cancion.mp3" loop preload="auto"></audio>
 <div id="portada" style="position:fixed;inset:0;z-index:5;background:#030714ee;display:grid;place-items:center">
 <button id="entrar" style="font:700 1.3rem Nunito,sans-serif;color:#fff;background:#c1121f;border:0;border-radius:40px;padding:18px 34px;box-shadow:0 0 30px #ff2d75">♥ Toca para entrar</button></div>
 <div class="aurora"><i></i><i></i><i></i></div>
-<header>
-<h1>Me atrapaste en tu red</h1>
-<p class="latido">♥</p>
-<p>Desliza para ver nuestros recuerdos</p>
-</header>
+<header><h1>Me atrapaste en tu red</h1></header>
 <main id="album"><p id="aviso">Cargando fotos…</p></main>
+<div id="grande"></div>
 <script>
-const ojo=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ver');ojo.unobserve(e.target)}}));
-const play=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.4});
+const lugares=[[1,1,55,32],[59,4,39,26],[4,35,39,28],[46,32,52,34],[2,66,49,31],[54,69,44,27]];
+let fotos=[],cola=[],turno=0,sonaba=false;
+const azar=n=>Math.floor(Math.random()*n);
+function mezclar(l){for(let i=l.length-1;i>0;i--){const j=azar(i+1);[l[i],l[j]]=[l[j],l[i]]}return l}
+function medio(n){
+const v=/\.(mp4|webm)$/i.test(n),m=document.createElement(v?'video':'img');
+if(v){m.muted=m.loop=m.autoplay=m.playsInline=true}
+m.src='fotos/'+encodeURIComponent(n);return m}
+const huecos=[];
+function poner(i){
+if(!cola.length)cola=mezclar([...fotos]);
+const n=cola.pop(),[x,y,w,h]=lugares[i],g=document.createElement('figure'),m=medio(n),k=.85+Math.random()*.15;
+g.style.cssText=`left:${x+azar(3)}%;top:${y+azar(3)}%;width:${w*k}%;height:${h*k}%;--r:${azar(13)-6}deg`;
+g.append(m);g.onclick=()=>abrir(n);album.append(g);
+void g.offsetWidth;g.classList.add('ver');
+const viejo=huecos[i];huecos[i]=g;
+if(viejo){viejo.classList.remove('ver');setTimeout(()=>viejo.remove(),800)}}
+function abrir(n){
+const m=medio(n);m.muted=false;m.controls=true;
+if(m.tagName==='VIDEO'&&!musica.paused){musica.pause();sonaba=true}
+grande.replaceChildren(m);grande.style.display='grid'}
+grande.onclick=e=>{if(e.target!==grande&&e.target.tagName==='VIDEO')return;
+grande.replaceChildren();grande.style.display='none';
+if(sonaba){musica.play();sonaba=false}};
 async function cargar(){
 try{
 const r=await fetch('https://api.github.com/repos/StaNh-code/Nosotros/contents/fotos');
 if(!r.ok)throw 0;
-const l=(await r.json()).filter(f=>/\.(jpe?g|png|webp|gif|mp4|webm)$/i.test(f.name))
-;
-if(!l.length)throw 0;
-for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}
+fotos=(await r.json()).map(f=>f.name).filter(n=>/\.(jpe?g|png|webp|gif|mp4|webm)$/i.test(n));
+if(!fotos.length)throw 0;
 aviso.remove();
-for(const f of l){
-const g=document.createElement('figure'),v=/\.(mp4|webm)$/i.test(f.name),m=document.createElement(v?'video':'img');
-if(v){m.controls=true;m.muted=true;m.loop=true;m.playsInline=true;m.preload='metadata';play.observe(m)}else{m.loading='lazy';m.alt='Nuestro recuerdo'}
-m.src='fotos/'+encodeURIComponent(f.name)+(v?'#t=0.1':'');
-g.append(m);album.append(g);ojo.observe(g);
-}
-}catch(e){aviso.textContent='Aún no se pueden cargar las fotos. Vuelve a intentar en un rato.'}
-}
+lugares.forEach((_,i)=>poner(i));
+setInterval(()=>{if(!document.hidden&&grande.style.display!=='grid')poner(turno++%lugares.length)},2000);
+}catch(e){aviso.textContent='Aún no se pueden cargar las fotos. Vuelve a intentar en un rato.'}}
 cargar();
 entrar.onclick=()=>{musica.play().catch(()=>{});portada.remove()};
-let sonando=false;
-document.addEventListener('volumechange',e=>{
-if(e.target.tagName!=='VIDEO')return;
-const hay=[...document.querySelectorAll('video')].some(v=>!v.muted&&!v.paused);
-if(hay&&!musica.paused){musica.pause();sonando=true}
-else if(!hay&&sonando){musica.play();sonando=false}
-},true);
-document.addEventListener('pause',e=>{if(e.target.tagName==='VIDEO'&&!e.target.muted&&sonando){musica.play();sonando=false}},true);
 setInterval(()=>{
 if(document.hidden)return;
 const c=document.createElement('span');c.className='cor';c.textContent='♥';
