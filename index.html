@@ -26,10 +26,15 @@ button{font:700 1.2rem Nunito,sans-serif;color:#fff;background:#c1121f;border:0;
 #son{position:fixed;right:12px;bottom:12px;z-index:7;padding:12px 16px}
 .cae{position:fixed;top:-40px;z-index:6;pointer-events:none;animation:cae 7s linear forwards}
 @keyframes cae{to{transform:translateY(110vh) rotate(300deg)}}
+.cartel{margin:16px 10px 8px;padding:14px 8px;border:4px solid #fff;border-radius:22px;background:radial-gradient(circle,var(--c),#0c1445);box-shadow:0 0 34px var(--c)}
+.cartel span,.cartel b{display:inline-block;font-size:3rem;margin:0 6px;animation:flota 2s ease-in-out infinite alternate}
+.cartel b{font-size:6rem;animation-delay:-1s}
+.cartel h2{padding:4px;font-size:2.3rem}
+@keyframes flota{to{transform:translateY(-12px) rotate(8deg)}}
+figure{border:2px solid var(--c)}
 </style></head><body>
 <audio id="musica" src="cancion.mp3" loop preload="auto"></audio>
 <div id="portada"><button id="entrar">♥ Toca para entrar</button></div>
-<button id="son">🎵</button>
 <div class="aurora"><i></i><i></i><i></i></div>
 <main id="album"><p id="aviso">Cargando fotos…</p></main>
 <div id="grande"></div>
@@ -38,9 +43,23 @@ const temas=[
 ['🕸️ Atrapado en tu red','#e5143c',['🕸️','❤️']],
 ['🧭 Mi aventura de alta mar','#b8860b',['⚓','✨']],
 ['🌸 Nuestro drama favorito','#ff7eb6',['🌸','💗']],
-['🪔 Amor a todo color','#ff8c00',['🌼','🪔']]];
+['🪔 Amor a todo color','#ff8c00',['🌼','🪔']],
+['⚡ Mi equipo favorito','#2456d6',['⚡','⭐']]];
 const api='https://api.github.com/repos/StaNh-code/Nosotros/contents/';
 let tema=0;
+const frases=[
+['Me colgaría de cualquier altura por verte sonreír','Mi sentido del cariño siempre me avisa cuando te extraño','Sin máscara y sin trucos: te quiero a ti','En cualquier universo te volvería a elegir','La ciudad brilla menos que tus ojos','Ninguna red me sostiene como tus abrazos','Salvar el día es fácil si al final estás tú','Tu risa es mi superpoder'],
+['Ningún tesoro vale lo que un beso tuyo','Contigo hasta la tormenta parece baile','Soy un poco raro, y tú me quieres así','Navegaría sin mapa si vas conmigo','Eres el puerto al que siempre quiero volver','Mi locura favorita lleva tu nombre','Dibujaste color donde todo era gris','Que el viento nos lleve, pero juntos'],
+['Bajo cualquier lluvia, mi paraguas es para ti','Ni todas las flores juntas te ganan','Este es mi capítulo favorito: tú','Que nuestra historia tenga mil temporadas','Me gustas desde la primera escena','Tu mano encaja justo en la mía','No quiero final, quiero continuará','Eres mi protagonista'],
+['Mi corazón suena como tambor cuando llegas','Bailaría contigo aunque no sepa los pasos','El destino escribió tu nombre junto al mío','Contigo cada día parece festival','Te miro y empieza la música','Eres la luz que enciende mis noches','Cruzaría océanos por tomar tu mano','Mi alma te reconoció antes que mis ojos'],
+['Eres mi fuerza cuando ya no puedo','Juntos no hay batalla que me asuste','Mi misión favorita es hacerte feliz','No necesito poderes si te tengo cerca','Siempre voy a cubrirte la espalda','El mundo puede esperar, tú primero','Mi héroe tiene tu sonrisa','Al final de cada aventura, quiero llegar a ti']];
+
+const escenas=[
+['🕷️','🕸️','🏙️','Entre tantos edificios, mi red te encontró a ti'],
+['🌕','⛵','🏴‍☠️','Mi brújula siempre apunta hacia ti'],
+['☂️','🌸','💐','Ninguna flor se compara contigo'],
+['🪔','💃','🐘','Contigo la vida tiene música y color'],
+['⚡','🦸','⭐','Mi mejor equipo somos tú y yo']];
 const azar=n=>Math.random()*n;
 const play=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}));
 const ver=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.classList.add('ver')}));
@@ -58,14 +77,16 @@ grande.onclick=e=>{if(e.target.tagName==='VIDEO')return;
 grande.replaceChildren();grande.style.display='none';
 if(sonaba){musica.play();sonaba=false}};
 function bloque(lista,k){
-const [titulo,color]=temas[k%4],s=document.createElement('section');
-s.dataset.t=k%4;s.style.setProperty('--c',color);
-s.innerHTML='<h2>'+titulo+'</h2><div class="muro"></div>';
+const [titulo,color]=temas[k%5],s=document.createElement('section');
+s.dataset.t=k%5;s.style.setProperty('--c',color);
+const [a,b,c]=escenas[k%5],fr=frases[k%5],n2=Math.floor(k/5)*2,frase=fr[n2]||'';
+s.innerHTML='<div class="cartel"><span>'+a+'</span><b>'+b+'</b><span>'+c+'</span><h2>'+titulo+'</h2><p>'+frase+'</p></div><div class="muro"></div>';
 lista.forEach((n,i)=>{
 const g=document.createElement('figure'),m=medio(n),w=24+azar(9),h=20+azar(8);
 g.style.cssText=`left:${Math.max(0,Math.min(100-w,(i%4)*25-3+azar(6)))}%;top:${Math.max(0,Math.min(100-h,Math.floor(i/4)*25-2+azar(5)))}%;width:${w}%;height:${h}%;--r:${azar(16)-8}deg;transition-delay:${i*60}ms`;
 g.append(m);g.onclick=()=>abrir(n);s.lastChild.append(g);ver.observe(g);
 if(m.tagName==='VIDEO')play.observe(m)});
+if(fr[n2+1]){const h=document.createElement('h2');h.textContent='💌 '+fr[n2+1];s.append(h)}
 album.append(s);zona.observe(s)}
 async function cargar(){
 fetch(api).then(r=>r.json()).then(l=>{
@@ -86,15 +107,13 @@ bloque(f.slice(k*16,k*16+16),k);k++;album.append(fin);
 mas.unobserve(fin);mas.observe(fin)},{rootMargin:'300px'});
 album.append(fin);mas.observe(fin);
 }catch(e){aviso.textContent='Aún no se pueden cargar las fotos. Vuelve a intentar en un rato.'}}
-function sonar(){musica.play().then(()=>son.textContent='🎵').catch(()=>son.textContent='🔇 Tocar música')}
-entrar.onclick=()=>{sonar();portada.remove()};
-son.onclick=()=>{if(musica.paused)sonar();else{musica.pause();son.textContent='🔇'}};
+entrar.onclick=()=>{musica.play().catch(()=>{});portada.remove()};
 setInterval(()=>{
 if(document.hidden)return;
 const c=document.createElement('span'),x=temas[tema][2];
 c.className='cae';c.textContent=x[Math.floor(azar(x.length))];
-c.style.left=azar(95)+'vw';c.style.fontSize=14+azar(18)+'px';
-c.onanimationend=()=>c.remove();document.body.append(c)},600);
+c.style.left=azar(95)+'vw';c.style.fontSize=22+azar(24)+'px';
+c.onanimationend=()=>c.remove();document.body.append(c)},300);
 cargar();
 </script>
 </body></html>
