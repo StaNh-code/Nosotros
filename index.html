@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestra historia</title>
+<meta name="claude:search" content="Álbum romántico para celular con fotos, recuerdos y una carta. Estilo de noche roja y azul con telarañas.">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:#0c1445;color:#fff;font-family:Nunito,system-ui,sans-serif;text-align:center;line-height:1.6;overflow-x:hidden}
+header{position:relative;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;background:linear-gradient(#c1121f,#0c1445)}
+header svg{position:absolute;top:0;width:180px;height:180px;stroke:#fff;fill:none;opacity:.55}
+.i{left:0}.d{right:0;transform:scaleX(-1)}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;text-shadow:3px 3px 0 #000}
+h1{font-size:3.4rem;line-height:1.1}h2{font-size:2rem;margin:40px 0 16px}
+.heart{font-size:3rem;color:#ff4d5e}
+main{max-width:460px;margin:auto;padding:0 20px 40px}
+figure{background:#fff;color:#0c1445;padding:10px 10px 14px;margin:0 0 28px;border:3px solid #000;box-shadow:8px 8px 0 #c1121f;transform:rotate(-2deg)}
+figure:nth-child(even){transform:rotate(2deg);box-shadow:-8px 8px 0 #2456d6}
+.foto{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;background:#dbe3ff;font-size:2.5rem}
+figcaption{font-weight:700;padding-top:8px}
+button{font:700 1.1rem Nunito,sans-serif;background:#c1121f;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #2456d6;padding:14px 24px}
+#carta{margin-top:20px;background:#fff;color:#0c1445;padding:20px;border:3px solid #000}
+</style></head><body>
+<header>
+<svg class="i" viewBox="0 0 100 100"><path d="M0 0L100 8M0 0L85 50M0 0L50 85M0 0L8 100M35 3Q28 12 30 18Q20 20 18 30Q12 28 3 35M68 5Q55 22 58 34Q40 39 34 58Q22 55 5 68"/></svg>
+<svg class="d" viewBox="0 0 100 100"><path d="M0 0L100 8M0 0L85 50M0 0L50 85M0 0L8 100M35 3Q28 12 30 18Q20 20 18 30Q12 28 3 35M68 5Q55 22 58 34Q40 39 34 58Q22 55 5 68"/></svg>
+<h1>Me atrapaste en tu red</h1>
+<p class="heart">♥</p>
+<p>Cada recuerdo contigo, en un solo lugar.</p>
+</header>
+<main>
+<h2>Nuestros recuerdos</h2>
+<div id="album"></div>
+<h2>Una carta para ti</h2>
+<button id="b">Abrir mi carta</button>
+<p id="carta" hidden>Mi amor, gracias por cada risa, cada abrazo y cada momento. De todos los lugares del mundo, mi favorito es a tu lado. Te amo.<br><br>Con todo mi corazón, Stalin</p>
+</main>
+<script>
+// foto: imagen incrustada; texto: descripción
+const fotos=[
+{foto:"",texto:"El día que todo empezó"},
+{foto:"",texto:"Nuestra primera cita"},
+{foto:"",texto:"Riéndonos como siempre"},
+{foto:"",texto:"Mi lugar favorito: contigo"}];
+for(const f of fotos){
+const g=document.createElement('figure');
+const m=document.createElement(f.foto?'img':'div');
+m.className='foto';
+if(f.foto){m.src=f.foto;m.alt=f.texto}else m.textContent='📷';
+const c=document.createElement('figcaption');c.textContent=f.texto;
+g.append(m,c);album.append(g);
+}
+b.onclick=()=>{carta.hidden=!carta.hidden;b.textContent=carta.hidden?'Abrir mi carta':'Cerrar mi carta'};
+</script>
+</body></html>
